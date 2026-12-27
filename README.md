@@ -1,5 +1,7 @@
 # Thursday — a cafe website
 
+![4 languages](docs/badge-languages.svg) ![No JavaScript](docs/badge-no-javascript.svg) ![Checks: 13/13](docs/badge-checks.svg)
+
 A one-page website for Thursday, a neighbourhood cafe in Portland, built as a portfolio project.
 
 **Live site:** https://amirchanachev.github.io/thursdaycafe/
@@ -15,6 +17,8 @@ A one-page website for Thursday, a neighbourhood cafe in Portland, built as a po
 - **Four languages.** English, Russian, French and Spanish, switched with a frosted-glass switcher in the top right corner. Every page, including Privacy & Terms, exists in all four.
 - **Day and night.** If the phone or computer is set to dark mode, every page switches to a dark theme on its own, with the same contrast and focus rings.
 - **A photo gallery.** Six photos of a day at the cafe: a strip you swipe sideways on a phone, a single row on a computer.
+- **A menu to take away.** Dishes are marked V (vegetarian) and GF (gluten-free), and the menu has its own page in all four languages that prints on a single sheet or downloads as a PDF.
+- **Quiet motion.** Sections fade in as you scroll, in CSS only. If the device asks for reduced motion, or the browser does not support it, everything is visible right away.
 - **Made for phones first.** Large readable text (16 px and up), buttons at least 44 px tall, nothing scrolls sideways, and the full menu is a quick list with section shortcuts that stay on screen.
 - **Secure by default.** A Content-Security-Policy forbids any script and anything loaded from other websites. No forms, no cookies, no analytics, no keys in the repository.
 - **Accessible.** Every image has a description, text contrast is at least 4.5 : 1, and every link shows a clear focus ring when you move with the Tab key.
@@ -31,8 +35,11 @@ Plain HTML and CSS, no frameworks and no JavaScript on the pages. The site is ho
 | [`index.html`](index.html) | The main page in English |
 | [`ru/`](ru/), [`fr/`](fr/), [`es/`](es/) | The same pages in Russian, French and Spanish |
 | [`legal.html`](legal.html) | Privacy & Terms |
+| [`menu.html`](menu.html), [`menu.pdf`](menu.pdf) | The menu for printing, and the same as a PDF |
 | [`404.html`](404.html) | The "page not found" page |
 | [`perevod.py`](perevod.py) | Builds the translated pages from the English ones |
+| [`pechat.mjs`](pechat.mjs) | Prints the menu pages to PDF |
+| [`ikonka.mjs`](ikonka.mjs) | Makes the iPhone home screen icon from the tab icon |
 | [`webp.mjs`](webp.mjs) | Makes a WebP copy of every photo |
 | [`ssylki.mjs`](ssylki.mjs) | Checks that no link or image on any page leads nowhere |
 | [`check.sh`](check.sh) | Runs every check before release |

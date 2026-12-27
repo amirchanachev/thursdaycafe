@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Защита: браузеру запрещено запускать скрипты и грузить что-либо с чужих сайтов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú para imprimir — Thursday (sitio de demostración)</title>
+  <meta name="theme-color" content="#1F3329">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <!-- Иконка для главного экрана iPhone: SVG он там не берёт -->
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta name="description" content="El menú de Thursday, un café ficticio, en una sola hoja: para imprimir o guardar en PDF.">
+  <!-- Превью для мессенджеров и соцсетей: адреса полные, иначе их не прочтут -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thursday (sitio de demostración)">
+  <meta property="og:title" content="Menú para imprimir — Thursday (sitio de demostración)">
+  <meta property="og:description" content="El menú de Thursday, un café ficticio, en una sola hoja: para imprimir o guardar en PDF.">
+  <meta property="og:url" content="https://amirchanachev.github.io/thursdaycafe/es/menu.html">
+  <meta property="og:image" content="https://amirchanachev.github.io/thursdaycafe/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thursday, sitio de demostración de un café: platos sobre una mesa de madera">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Эта же страница на других языках -->
+  <link rel="alternate" hreflang="en" href="https://amirchanachev.github.io/thursdaycafe/menu.html">
+  <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/menu.html">
+  <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/menu.html">
+  <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/menu.html">
+  <style>
+    /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
+       включён тёмный режим, те же имена получают тёмные цвета (ниже) */
+    :root {
+      color-scheme: light dark;
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+      --line: #DDD3C2;
+      --bg: var(--cream);      /* фон страницы */
+      --text: var(--green);    /* основной текст */
+      --card: #fff;            /* карточки блюд */
+      --accent: #A8442A;       /* рамка при Tab и нажатая ссылка */
+      --glass: rgba(246, 241, 231, 0.55);   /* стекло переключателя языков */
+      --glass-edge: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Тёмная тема: включается сама, если на устройстве выбран тёмный режим.
+       Полоса сверху, подвал и первый экран тёмные и днём, их не трогаем.
+       На бумагу (print) она не идёт: лист всегда светлый */
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --muted: #AEB9B2;
+        --line: #34443B;
+        --bg: #141C18;
+        --text: #ECE5D6;
+        --card: #1E2A24;
+        --accent: #F0A07A;
+        --glass: rgba(20, 28, 24, 0.55);
+        --glass-edge: rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Предупреждение: сайт вымышленный — как на главной */
+    .demo {
+      margin: 0;
+      /* текст начинается там же, где текст страницы */
+      padding: 0.5rem max(1rem, calc((100% - 60rem) / 2 + 1rem));
+      font-size: 1rem;
+      text-align: left;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    main {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 1rem 1rem 3rem;
+    }
+
+    a {
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:active {
+      color: var(--accent);
+    }
+
+    /* Переход клавишей Tab: у ссылки видна рамка */
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Переключатель языков: матовое стекло, как на главной.
+       Здесь он занимает своё место, чтобы не закрыть ссылку «назад» */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem 0 auto;
+      padding: 4px;
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .lang a[aria-current="page"] {
+      color: var(--bg);
+      background: var(--text);
+    }
+
+    .lang a:active {
+      color: var(--text);
+      background: var(--line);
+    }
+
+    .back {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 1rem 0 0.25rem;
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .where {
+      margin: 0 0 1.5rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--bg);
+      background: var(--text);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--muted);
+    }
+
+    .button:active {
+      color: var(--text);
+      background: var(--line);
+    }
+
+    .menu-title {
+      margin: 2rem 0 0;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin: 1.5rem 0;
+      color: var(--muted);
+    }
+
+    .menu-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .menu-group h3 {
+      margin: 0 0 0.25rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid var(--text);
+      font-size: 1.5rem;
+    }
+
+    .menu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .menu-list li {
+      padding: 0.375rem 0;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .price {
+      white-space: nowrap;
+    }
+
+    .item .price {
+      margin-left: auto;
+      padding-left: 0.5rem;
+    }
+
+    /* Пометки V (вегетарианское) и GF (без глютена) */
+    .tag {
+      align-self: flex-start;
+      margin-top: 0.125rem;
+      padding: 0 0.375rem;
+      border-radius: 6px;
+      background: var(--line);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5rem;
+      color: var(--text);
+    }
+
+    .about {
+      display: block;
+      color: var(--muted);
+    }
+
+    .paper {
+      display: none;
+      color: var(--muted);
+    }
+
+    /* Две колонки; напитки занимают обе */
+    @media (min-width: 640px), print {
+      .menu-columns {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 3rem;
+      }
+
+      #drinks {
+        grid-column: 1 / -1;
+      }
+
+      #drinks .menu-list {
+        columns: 2;
+        column-gap: 3rem;
+      }
+
+      #drinks li {
+        break-inside: avoid;
+      }
+    }
+
+    /* Бумага: один лист Letter, на A4 тоже помещается */
+    @page {
+      size: letter;
+      margin: 14mm 16mm;
+    }
+
+    @media print {
+      :root {
+        --bg: #fff;
+        --muted: #3C4A42;
+      }
+
+      body {
+        font-size: 10.5pt;
+        line-height: 1.35;
+      }
+
+      .demo,
+      .lang,
+      .back,
+      .download {
+        display: none;
+      }
+
+      .paper {
+        display: block;
+        margin: 0;
+        font-size: 8.5pt;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30pt;
+      }
+
+      .where {
+        margin: 0;
+      }
+
+      .menu-title {
+        margin: 10pt 0 0;
+        font-size: 18pt;
+      }
+
+      .note {
+        margin: 4pt 0 10pt;
+      }
+
+      .menu-group {
+        margin-bottom: 12pt;
+      }
+
+      .menu-group h3 {
+        font-size: 14pt;
+      }
+
+      .menu-list li {
+        padding: 3pt 0;
+      }
+
+      .tag {
+        margin-top: 0;
+        padding: 0 3pt;
+        border-radius: 3pt;
+        font-size: 8.5pt;
+        line-height: 12pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo">Sitio de demostración para un portafolio. Thursday es un café ficticio: la dirección y el número de teléfono son inventados.</p>
+
+  <nav class="lang" aria-label="Idioma">
+    <a href="../menu.html" hreflang="en" lang="en">EN</a>
+    <a href="../ru/menu.html" hreflang="ru" lang="ru">RU</a>
+    <a href="../fr/menu.html" hreflang="fr" lang="fr">FR</a>
+    <a href="menu.html" hreflang="es" lang="es" aria-current="page">ES</a>
+  </nav>
+
+  <main>
+    <a class="back" href="./">← Volver a Thursday</a>
+
+    <h1>Thursday</h1>
+    <p class="where">221 Linden Street, Portland, OR · Todos los días, de 9:00 a 21:00</p>
+    <p class="download"><a class="button" href="menu.pdf" download="thursday-menu-es.pdf">Descargar PDF</a></p>
+
+    <h2 class="menu-title">Menú</h2>
+    <p class="note"><span>★ — plato de la casa</span> <span><b class="tag">V</b> — vegetariano</span> <span><b class="tag">GF</b> — sin gluten</span></p>
+
+    <!-- Меню отсюда до конца копирует perevod.py из index.html: здесь не менять -->
+      <div class="menu-columns">
+        <div class="menu-group" id="breakfast">
+          <h3>Desayunos</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Tortilla de queso y hierbas</span><span class="tag">V</span><span class="price">$15</span></span><span class="about">tres huevos, feta, eneldo, pan tostado</span></li>
+            <li><span class="item"><span>Avena con frutos rojos</span><span class="tag">V</span><span class="price">$10</span></span><span class="about">copos de avena, leche, frutos rojos, miel</span></li>
+            <li><span class="item"><span>Tostada de aguacate</span><span class="tag">V</span><span class="price">$15</span></span><span class="about">pan de masa madre, aguacate, huevo pochado</span></li>
+            <li><span class="item"><span>Tortitas</span><span class="tag">V</span><span class="price">$14</span></span><span class="about">sirope de arce, mantequilla, frutos rojos</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="starters">
+          <h3>Entrantes</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Sopa de calabaza</span><span class="tag">V</span><span class="price">$10</span></span><span class="about">calabaza, nata, semillas, picatostes</span></li>
+            <li><span class="item"><span>Bruschetta de tomate</span><span class="tag">V</span><span class="price">$11</span></span><span class="about">pan tostado, tomates, albahaca</span></li>
+            <li><span class="item"><span>Hummus con pan plano</span><span class="tag">V</span><span class="price">$11</span></span><span class="about">garbanzos, tahini, aceite de oliva</span></li>
+            <li><span class="item"><span>Patatas asadas</span><span class="tag">V</span><span class="tag">GF</span><span class="price">$8</span></span><span class="about">patatas, romero, salsa de ajo</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="mains">
+          <h3>Platos principales</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Pasta con champiñones</span><span class="price">$22</span></span><span class="about">tallarines, champiñones, nata, parmesano</span></li>
+            <li><span class="item"><span>Pollo asado</span><span class="tag">GF</span><span class="price">$25</span></span><span class="about">medio pollo, patatas, limón</span></li>
+            <li><span class="item"><span>Salmón a la parrilla</span><span class="tag">GF</span><span class="price">$29</span></span><span class="about">salmón, judías verdes, salsa de eneldo</span></li>
+            <li><span class="item"><span>Hamburguesa Thursday</span><span class="price">$19</span></span><span class="about">ternera, cheddar, pepinillos, patatas fritas</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="desserts">
+          <h3>Postres</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>★ Tarta de manzana</span><span class="tag">V</span><span class="price">$10</span></span><span class="about">manzanas, canela, helado de vainilla</span></li>
+            <li><span class="item"><span>Tarta de queso</span><span class="tag">V</span><span class="price">$10</span></span><span class="about">queso crema, salsa de frutos rojos</span></li>
+            <li><span class="item"><span>Brownie de chocolate</span><span class="tag">V</span><span class="price">$6</span></span><span class="about">chocolate negro, nueces</span></li>
+            <li><span class="item"><span>Rollo de canela</span><span class="tag">V</span><span class="price">$6</span></span><span class="about">canela, glaseado de queso crema</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-group" id="drinks">
+          <h3>Bebidas</h3>
+          <ul class="menu-list">
+            <li><span class="item"><span>Café expreso</span><span class="price">$4</span></span></li>
+            <li><span class="item"><span>Café de filtro</span><span class="price">$4.50</span></span></li>
+            <li><span class="item"><span>Capuchino</span><span class="price">$5.50</span></span></li>
+            <li><span class="item"><span>Chocolate caliente</span><span class="price">$5.50</span></span></li>
+            <li><span class="item"><span>Té negro o verde</span><span class="price">$4</span></span></li>
+            <li><span class="item"><span>Limonada casera</span><span class="price">$6</span></span></li>
+          </ul>
+        </div>
+      </div>
+    <!-- /меню -->
+
+    <p class="paper">Sitio de demostración para un portafolio. Thursday es un café ficticio: la dirección y el número de teléfono son inventados.</p>
+  </main>
+</body>
+</html>

@@ -3,13 +3,17 @@
 
     python3 perevod.py
 
-Берёт index.html и legal.html, заменяет в них каждую английскую фразу
-переводом и пишет ru/, fr/, es/ (index.html и legal.html в каждой папке).
+Сначала копирует меню из index.html в menu.html (страница для печати), чтобы
+блюда, цены и пометки были одни и те же. Потом берёт index.html, legal.html
+и menu.html, заменяет в них каждую английскую фразу
+переводом и пишет ru/, fr/, es/ (те же три страницы в каждой папке).
+После изменений в меню запусти ещё node pechat.mjs: он обновит PDF.
 Если какой-то английской фразы больше нет (её поменяли), скрипт
 останавливается и называет её: тогда поправь фразу и переводы здесь
 и запусти снова.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -90,6 +94,12 @@ T = {
     ">Mains<": (">Горячее<", ">Plats<", ">Platos principales<"),
     ">Desserts<": (">Десерты<", ">Desserts<", ">Postres<"),
     ">Drinks<": (">Напитки<", ">Boissons<", ">Bebidas<"),
+    " — vegetarian<": (" — вегетарианское<", " — végétarien<", " — vegetariano<"),
+    " — gluten-free<": (" — без глютена<", " — sans gluten<", " — sin gluten<"),
+    ">Menu to print or save as PDF<": (
+        ">Меню для печати и в PDF<",
+        ">Menu à imprimer ou en PDF<",
+        ">Menú para imprimir o en PDF<"),
     "★ — signature dish": ("★ — фирменное блюдо", "★ — plat signature", "★ — plato de la casa"),
 
     # Названия блюд (в карточках и в меню)
@@ -308,6 +318,22 @@ TL.update({
         "Esta página explica cómo funciona este sitio de demostración. No es asesoramiento legal."),
 })
 
+# Страница меню для печати: всё меню берём из T, своих фраз мало
+TM_SVOI = {
+    "Menu to print — Thursday (demo site)": (
+        "Меню для печати — Thursday (демо-сайт)",
+        "Menu à imprimer — Thursday (site de démonstration)",
+        "Menú para imprimir — Thursday (sitio de demostración)"),
+    "The menu of Thursday, a fictional cafe, on one sheet: print it or save it as a PDF.": (
+        "Меню вымышленного кафе Thursday на одном листе: распечатайте или сохраните в PDF.",
+        "Le menu de Thursday, un café fictif, sur une seule page : à imprimer ou à enregistrer en PDF.",
+        "El menú de Thursday, un café ficticio, en una sola hoja: para imprimir o guardar en PDF."),
+    "← Back to Thursday": TL["← Back to Thursday"],
+    ">Download PDF<": (">Скачать PDF<", ">Télécharger le PDF<", ">Descargar PDF<"),
+    'download="thursday-menu.pdf"': (
+        'download="thursday-menu-ru.pdf"', 'download="thursday-menu-fr.pdf"', 'download="thursday-menu-es.pdf"'),
+}
+
 LANG_NAV_EN = """  <nav class="lang" aria-label="Language">
     <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
     <a href="ru/" hreflang="ru" lang="ru">RU</a>
@@ -323,10 +349,30 @@ LANG_NAV_LEGAL_EN = """  <nav class="lang" aria-label="Language">
     <a href="es/legal.html" hreflang="es" lang="es">ES</a>
   </nav>"""
 
+LANG_NAV_MENU_EN = LANG_NAV_LEGAL_EN.replace("legal.html", "menu.html")
+
+MENU_START = "    <!-- Меню отсюда до конца копирует perevod.py из index.html: здесь не менять -->\n"
+MENU_END = "    <!-- /меню -->\n"
+
+
+def copy_menu():
+    """Копирует разделы меню из index.html в menu.html"""
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'^      <div class="menu-columns">\n.*?^      </div>\n', index, re.S | re.M)
+    if not m:
+        sys.exit('в index.html нет <div class="menu-columns">')
+    page = (ROOT / "menu.html").read_text(encoding="utf-8")
+    if MENU_START not in page or MENU_END not in page:
+        sys.exit("в menu.html нет пометок, между которыми стоит меню")
+    before, rest = page.split(MENU_START)
+    after = rest.split(MENU_END)[1]
+    (ROOT / "menu.html").write_text(before + MENU_START + m.group(0) + MENU_END + after, encoding="utf-8")
+    print("готово: menu.html")
+
 
 def lang_nav(cur, page=""):
     """Переключатель для страницы в папке cur/: свой язык тёмный, остальные - ссылки.
-    page - имя файла ("" для главной, "legal.html" для правил)"""
+    page - имя файла ("" для главной, "legal.html" для правил, "menu.html" для печати)"""
     rows = []
     for code in LANGS:
         folder = "./" if code == cur else ("../" if code == "en" else f"../{code}/")
@@ -361,7 +407,11 @@ def build(src, i, code, name, table, nav_en, page):
 
 
 def main():
-    pages = [("index.html", T, LANG_NAV_EN, ""), ("legal.html", TL, LANG_NAV_LEGAL_EN, "legal.html")]
+    copy_menu()
+    menu = (ROOT / "menu.html").read_text(encoding="utf-8")
+    tm = {**{en: tr for en, tr in T.items() if en in menu}, **TM_SVOI}
+    pages = [("index.html", T, LANG_NAV_EN, ""), ("legal.html", TL, LANG_NAV_LEGAL_EN, "legal.html"),
+             ("menu.html", tm, LANG_NAV_MENU_EN, "menu.html")]
     for name, table, nav_en, page in pages:
         src = (ROOT / name).read_text(encoding="utf-8")
         for i, code in enumerate(["ru", "fr", "es"]):

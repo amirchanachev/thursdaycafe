@@ -2,7 +2,7 @@
 //
 //   node zadanie-8.mjs index.html
 //
-// 1) в тёмном режиме устройства все 9 страниц тёмные, текст читается
+// 1) в тёмном режиме устройства все страницы тёмные (с задания 9 их 13), текст читается
 //    (4.5 : 1, крупный 3 : 1), рамка при Tab видна; на 4 главных между
 //    «About us» и меню галерея из 6 новых фото с alt, авторы в подвале и на
 //    правилах; на телефоне 390 px галерея листается пальцем вбок, а страница - нет;
@@ -26,7 +26,9 @@ const root = dirname(path);
 const LANGS = ['en', 'ru', 'fr', 'es'];
 const mainOf = (c) => (c === 'en' ? path : resolve(root, c, 'index.html'));
 const legalOf = (c) => (c === 'en' ? resolve(root, 'legal.html') : resolve(root, c, 'legal.html'));
-const PAGES = [...LANGS.map(mainOf), ...LANGS.map(legalOf), resolve(root, '404.html')];
+// Страница меню для печати появилась в задании 9: к ней те же требования
+const menuOf = (c) => (c === 'en' ? resolve(root, 'menu.html') : resolve(root, c, 'menu.html'));
+const PAGES = [...LANGS.map(mainOf), ...LANGS.map(legalOf), ...LANGS.map(menuOf), resolve(root, '404.html')];
 const nameOf = (f) => f.slice(root.length + 1);
 
 // Фото, которые были на сайте до задания 8: новые фото галереи не должны их повторять
@@ -289,7 +291,9 @@ try {
       const tmp = mkdtempSync(join(tmpdir(), 'ssylki-'));
       try {
         for (const n of names) { mkdirSync(dirname(join(tmp, n)), { recursive: true }); copyFileSync(resolve(root, n), join(tmp, n)); }
+        for (const n of names.filter((n) => n.endsWith('menu.html')).map((n) => n.replace('.html', '.pdf'))) copyFileSync(resolve(root, n), join(tmp, n));
         symlinkSync(resolve(root, 'images'), join(tmp, 'images'));
+        if (run(tmp) !== 0) { bad2.push('самопроверка: ssylki.mjs красный и на целой копии'); continue; }
         const t = join(tmp, where), html = readFileSync(t, 'utf8');
         if (!html.includes(from)) { bad2.push(`самопроверка: в ${where} нет ${from}`); continue; }
         writeFileSync(t, html.replace(from, to));

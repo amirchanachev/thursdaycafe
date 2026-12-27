@@ -8,6 +8,8 @@
   <title>Конфиденциальность и условия — Thursday (демо-сайт)</title>
   <meta name="theme-color" content="#1F3329">
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <!-- Иконка для главного экрана iPhone: SVG он там не берёт -->
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <meta name="description" content="Конфиденциальность и условия демо-сайта Thursday: он не собирает данных, не использует cookies и ничего не продаёт.">
   <!-- Превью для мессенджеров и соцсетей: адреса полные, иначе их не прочтут -->
   <meta property="og:type" content="website">
@@ -73,9 +75,10 @@
     /* Предупреждение: сайт вымышленный — как на главной */
     .demo {
       margin: 0;
-      padding: 0.5rem 1rem;
+      /* текст начинается там же, где текст страницы */
+      padding: 0.5rem max(1rem, calc((100% - 44rem) / 2 + 1rem));
       font-size: 1rem;
-      text-align: center;
+      text-align: left;
       color: var(--cream);
       background: var(--green);
     }

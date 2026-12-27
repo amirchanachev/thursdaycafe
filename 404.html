@@ -9,6 +9,8 @@
   <meta name="theme-color" content="#1F3329">
   <!-- GitHub показывает эту страницу на любом адресе, поэтому пути от корня сайта -->
   <link rel="icon" href="/thursdaycafe/images/icon.svg" type="image/svg+xml">
+  <!-- Иконка для главного экрана iPhone: SVG он там не берёт -->
+  <link rel="apple-touch-icon" href="/thursdaycafe/images/apple-touch-icon.png">
   <meta name="robots" content="noindex">
   <style>
     /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
@@ -73,9 +75,10 @@
     /* Предупреждение: сайт вымышленный — как на главной */
     .demo {
       margin: 0;
-      padding: 0.5rem 1rem;
+      /* текст начинается там же, где текст страницы */
+      padding: 0.5rem max(1rem, calc((100% - 40rem) / 2 + 1rem));
       font-size: 1rem;
-      text-align: center;
+      text-align: left;
       color: var(--cream);
       background: var(--green);
     }
