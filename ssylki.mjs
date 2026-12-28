@@ -3,8 +3,8 @@
 //   node ssylki.mjs            (проверяет сайт рядом с этим файлом)
 //   node ssylki.mjs папка      (проверяет копию сайта в другой папке)
 //
-// Читает все 13 страниц: index.html, legal.html, menu.html, 404.html и ru/, fr/, es/
-// (index.html, legal.html и menu.html в каждой). В каждой берёт href, src и srcset и
+// Читает все 21 страницу: index.html, legal.html, menu.html, recipe.html, how.html, 404.html
+// и ru/, fr/, es/ (те же страницы, кроме 404, в каждой). В каждой берёт href, src и srcset и
 // проверяет внутренние адреса:
 //   - файл есть ("images/hero.jpg", "../legal.html", "ru/" -> ru/index.html);
 //   - якорь есть на той странице ("#menu" -> элемент с id="menu");
@@ -13,7 +13,7 @@
 // Внешние ссылки (другие сайты, tel:, mailto:) не открывает: без интернета
 // их не проверить, а сайт от них не ломается.
 // Печатает каждую битую ссылку. Возвращает 0, если битых нет, 1 - если есть,
-// 2 - если не нашлась какая-то из 13 страниц.
+// 2 - если не нашлась какая-то из 21 страницы.
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -22,8 +22,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = process.argv[2] ? resolve(process.argv[2]) : HERE;
-const PAGES = ['index.html', 'legal.html', 'menu.html', '404.html'];
-for (const c of ['ru', 'fr', 'es']) PAGES.push(`${c}/index.html`, `${c}/legal.html`, `${c}/menu.html`);
+const PAGES = ['index.html', 'legal.html', 'menu.html', 'recipe.html', 'how.html', '404.html'];
+for (const c of ['ru', 'fr', 'es']) PAGES.push(`${c}/index.html`, `${c}/legal.html`, `${c}/menu.html`, `${c}/recipe.html`, `${c}/how.html`);
 
 // Адрес сайта и имя репозитория берём из адреса на GitHub
 let site = null, base = null;

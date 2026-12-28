@@ -4,9 +4,9 @@
     python3 perevod.py
 
 Сначала копирует меню из index.html в menu.html (страница для печати), чтобы
-блюда, цены и пометки были одни и те же. Потом берёт index.html, legal.html
-и menu.html, заменяет в них каждую английскую фразу
-переводом и пишет ru/, fr/, es/ (те же три страницы в каждой папке).
+блюда, цены и пометки были одни и те же. Потом берёт index.html, legal.html,
+menu.html, recipe.html и how.html, заменяет в них каждую английскую фразу
+переводом и пишет ru/, fr/, es/ (те же пять страниц в каждой папке).
 После изменений в меню запусти ещё node pechat.mjs: он обновит PDF.
 Если какой-то английской фразы больше нет (её поменяли), скрипт
 останавливается и называет её: тогда поправь фразу и переводы здесь
@@ -133,6 +133,11 @@ T = {
         "Зал кафе с длинным деревянным столом у большого окна",
         "Salle du café avec une longue table en bois près d’une grande fenêtre",
         "Sala del café con una mesa larga de madera junto a un gran ventanal"),
+    ">Recipe: bake our apple pie at home<": (
+        ">Рецепт: наш яблочный пирог дома<",
+        ">Recette : notre tarte aux pommes à la maison<",
+        ">Receta: nuestra tarta de manzana en casa<"),
+    ">How this site was made<": (">Как сделан этот сайт<", ">Comment ce site a été fait<", ">Cómo se hizo este sitio<"),
     ">Visit us<": (">Приходите к нам<", ">Venez nous voir<", ">Visítanos<"),
     "<dt>Address</dt>": ("<dt>Адрес</dt>", "<dt>Adresse</dt>", "<dt>Dirección</dt>"),
     "<dt>Hours</dt>": ("<dt>Часы работы</dt>", "<dt>Horaires</dt>", "<dt>Horario</dt>"),
@@ -334,6 +339,339 @@ TM_SVOI = {
         'download="thursday-menu-ru.pdf"', 'download="thursday-menu-fr.pdf"', 'download="thursday-menu-es.pdf"'),
 }
 
+# Страница с рецептом яблочного пирога
+TR = {k: T[k] for k in OBSHCHIE}
+TR["← Back to Thursday"] = TL["← Back to Thursday"]
+TR["Slice of apple pie next to an apple"] = T["Slice of apple pie next to an apple"]
+TR.update({
+    "Apple pie recipe — Thursday (demo site)": (
+        "Рецепт яблочного пирога — Thursday (демо-сайт)",
+        "Recette de tarte aux pommes — Thursday (site de démonstration)",
+        "Receta de tarta de manzana — Thursday (sitio de demostración)"),
+    "A classic apple pie for 8 slices: ingredients, five steps, and a version that prints on one sheet.": (
+        "Обычный яблочный пирог на 8 кусков: продукты, пять шагов и версия для печати на одном листе.",
+        "Une tarte aux pommes classique pour 8 parts : ingrédients, cinq étapes et une version à imprimer sur une seule page.",
+        "Una tarta de manzana clásica de 8 porciones: ingredientes, cinco pasos y una versión que se imprime en una hoja."),
+    ">Apple pie at home<": (
+        ">Яблочный пирог дома<",
+        ">La tarte aux pommes maison<",
+        ">Tarta de manzana en casa<"),
+    "Our signature dessert, for 8 slices. To print the recipe on one sheet, press Ctrl+P.": (
+        "Наш фирменный десерт, на 8 кусков. Чтобы напечатать рецепт на одном листе, нажмите Ctrl+P.",
+        "Notre dessert signature, pour 8 parts. Pour imprimer la recette sur une seule page, appuyez sur Ctrl+P.",
+        "Nuestro postre estrella, para 8 porciones. Para imprimir la receta en una hoja, pulsa Ctrl+P."),
+    ">Ingredients<": (
+        ">Продукты<",
+        ">Ingrédients<",
+        ">Ingredientes<"),
+    ">Dough<": (
+        ">Тесто<",
+        ">Pâte<",
+        ">Masa<"),
+    ">320 g flour<": (
+        ">320 г муки<",
+        ">320 g de farine<",
+        ">320 g de harina<"),
+    ">225 g cold butter<": (
+        ">225 г холодного масла<",
+        ">225 g de beurre froid<",
+        ">225 g de mantequilla fría<"),
+    ">⅓ tbsp salt<": (
+        ">⅓ ст. л. соли<",
+        ">⅓ c. à soupe de sel<",
+        ">⅓ cucharada de sal<"),
+    ">6–8 tbsp ice water<": (
+        ">6–8 ст. л. ледяной воды<",
+        ">6–8 c. à soupe d’eau glacée<",
+        ">6–8 cucharadas de agua helada<"),
+    ">Filling and top<": (
+        ">Начинка и верх<",
+        ">Garniture et dessus<",
+        ">Relleno y cubierta<"),
+    ">1.2 kg apples<": (
+        ">1,2 кг яблок<",
+        ">1,2 kg de pommes<",
+        ">1,2 kg de manzanas<"),
+    ">100 g sugar<": (
+        ">100 г сахара<",
+        ">100 g de sucre<",
+        ">100 g de azúcar<"),
+    ">25 g flour<": (
+        ">25 г муки<",
+        ">25 g de farine<",
+        ">25 g de harina<"),
+    ">2 tsp cinnamon<": (
+        ">2 ч. л. корицы<",
+        ">2 c. à café de cannelle<",
+        ">2 cucharaditas de canela<"),
+    ">1 tbsp lemon juice<": (
+        ">1 ст. л. лимонного сока<",
+        ">1 c. à soupe de jus de citron<",
+        ">1 cucharada de zumo de limón<"),
+    ">1 egg, for the top<": (
+        ">1 яйцо, чтобы смазать верх<",
+        ">1 œuf, pour le dessus<",
+        ">1 huevo, para la cubierta<"),
+    ">Steps<": (
+        ">Шаги<",
+        ">Étapes<",
+        ">Pasos<"),
+    "Rub the butter into the flour and salt, add the ice water and bring the dough together. Put it in the fridge for 1 hour.": (
+        "Перетрите масло с мукой и солью, добавьте ледяную воду и соберите тесто в ком. Уберите в холодильник на 1 час.",
+        "Travaillez le beurre avec la farine et le sel du bout des doigts, ajoutez l’eau glacée et formez une boule. Laissez 1 heure au réfrigérateur.",
+        "Mezcla la mantequilla con la harina y la sal con los dedos, añade el agua helada y forma una bola. Déjala 1 hora en la nevera."),
+    "Slice the apples and mix them with the sugar, flour, cinnamon and lemon juice.": (
+        "Нарежьте яблоки ломтиками и смешайте с сахаром, мукой, корицей и лимонным соком.",
+        "Coupez les pommes en tranches et mélangez-les avec le sucre, la farine, la cannelle et le jus de citron.",
+        "Corta las manzanas en láminas y mézclalas con el azúcar, la harina, la canela y el zumo de limón."),
+    "Roll out half of the dough and line the tin. Add the apples, cover with the other half, cut a few slits and brush with the beaten egg.": (
+        "Раскатайте половину теста и выложите в форму. Положите яблоки, накройте второй половиной, сделайте несколько надрезов и смажьте взбитым яйцом.",
+        "Étalez la moitié de la pâte et garnissez-en le moule. Ajoutez les pommes, couvrez avec l’autre moitié, faites quelques entailles et badigeonnez d’œuf battu.",
+        "Extiende la mitad de la masa y forra el molde. Añade las manzanas, cubre con la otra mitad, haz unos cortes y pinta con el huevo batido."),
+    "Bake for 20 minutes at 220 °C (425 °F), then 40–45 minutes at 190 °C (375 °F).": (
+        "Пеките 20 минут при 220 °C, потом 40–45 минут при 190 °C.",
+        "Faites cuire 20 minutes à 220 °C, puis 40–45 minutes à 190 °C.",
+        "Hornea 20 minutos a 220 °C y luego 40–45 minutos a 190 °C."),
+    "Let the pie cool for 3 hours, so the filling sets.": (
+        "Остудите пирог 3 часа, чтобы начинка загустела.",
+        "Laissez refroidir la tarte 3 heures, pour que la garniture se tienne.",
+        "Deja enfriar la tarta 3 horas, para que el relleno cuaje."),
+    "To be honest: this is a common way to make apple pie, but nobody has baked it from this page yet. Thursday is a fictional cafe.": (
+        "Честно: это обычный способ печь яблочный пирог, но по этой странице его ещё никто не пёк. Thursday — вымышленное кафе.",
+        "En toute honnêteté : c’est une façon courante de faire une tarte aux pommes, mais personne ne l’a encore faite à partir de cette page. Thursday est un café fictif.",
+        "Con sinceridad: es una forma habitual de hacer tarta de manzana, pero nadie la ha horneado aún siguiendo esta página. Thursday es un café ficticio."),
+})
+
+# Страница «Как сделан этот сайт»: факты только из файлов zadanie и zapis
+TH = {k: T[k] for k in OBSHCHIE}
+TH["← Back to Thursday"] = TL["← Back to Thursday"]
+TH.update({
+    "How this site was made — Thursday (demo site)": (
+        "Как сделан этот сайт — Thursday (демо-сайт)",
+        "Comment ce site a été fait — Thursday (site de démonstration)",
+        "Cómo se hizo este sitio — Thursday (sitio de demostración)"),
+    "Ten tasks, three yes-or-no conditions each: how the Thursday demo website was made, with before and after pictures.": (
+        "Десять заданий, в каждом три условия «да или нет»: как сделан демо-сайт Thursday, со снимками «было и стало».",
+        "Dix tâches, trois conditions « oui ou non » pour chacune : comment le site Thursday a été fait, avec des images avant et après.",
+        "Diez tareas, cada una con tres condiciones de sí o no: cómo se hizo el sitio Thursday, con imágenes de antes y después."),
+    ">How this site was made<": (
+        ">Как сделан этот сайт<",
+        ">Comment ce site a été fait<",
+        ">Cómo se hizo este sitio<"),
+    "An architect decided what to build and accepted or sent back the result. An AI assistant wrote the code. The work took ten tasks.": (
+        "Архитектор решал, что строить, и принимал или возвращал результат. Код писал ИИ-помощник. Работа заняла десять заданий.",
+        "L’architecte décidait quoi construire et acceptait ou renvoyait le résultat. Une IA écrivait le code. Le travail a pris dix tâches.",
+        "El arquitecto decidía qué construir y aceptaba o devolvía el resultado. Un asistente de IA escribía el código. El trabajo llevó diez tareas."),
+    ">How one task works<": (
+        ">Как устроено одно задание<",
+        ">Comment marche une tâche<",
+        ">Cómo funciona una tarea<"),
+    "First a goal in one sentence. Then exactly three conditions, each answered only with yes or no. Code is written after the word “go”, and every condition gets an automatic check.": (
+        "Сначала цель в одной фразе. Потом ровно три условия, на каждое можно ответить только «да» или «нет». Код пишется после слова «делаем», и у каждого условия появляется автоматическая проверка.",
+        "D’abord un but en une phrase. Puis exactement trois conditions, auxquelles on répond seulement par oui ou par non. Le code vient après le mot « on y va », et chaque condition reçoit un test automatique.",
+        "Primero, un objetivo en una frase. Luego, exactamente tres condiciones que solo se responden con sí o no. El código se escribe después de la palabra «adelante», y cada condición tiene su comprobación automática."),
+    ">Ten tasks<": (
+        ">Десять заданий<",
+        ">Dix tâches<",
+        ">Diez tareas<"),
+    ">Asked:<": (
+        ">Что просил архитектор:<",
+        ">Demande :<",
+        ">Se pidió:<"),
+    ">Result:<": (
+        ">Что вышло:<",
+        ">Résultat :<",
+        ">Resultado:<"),
+    ">Accepted<": (
+        ">Принято<",
+        ">Accepté<",
+        ">Aceptado<"),
+    ">Sent back once:<": (
+        ">Вернул один раз:<",
+        ">Renvoyé une fois :<",
+        ">Devuelto una vez:<"),
+    "the 404 page had no language switcher in the corner like the main page. It was redone, then accepted.": (
+        "на странице 404 не было переключателя языков в углу, как на главной. Её переделали, потом задание принято.",
+        "la page 404 n’avait pas de sélecteur de langue dans le coin, comme la page d’accueil. Elle a été refaite, puis acceptée.",
+        "la página 404 no tenía selector de idioma en la esquina, como la principal. Se rehízo y después se aceptó."),
+    ">The first page<": (
+        ">Первая страница<",
+        ">La première page<",
+        ">La primera página<"),
+    "A visitor opens the site on a phone and sees the food, the place and the menu right away.": (
+        "Посетитель открывает сайт на телефоне и сразу видит еду, место и меню.",
+        "Un visiteur ouvre le site sur son téléphone et voit tout de suite les plats, le lieu et le menu.",
+        "Un visitante abre el sitio en el teléfono y ve enseguida la comida, el lugar y el menú."),
+    "The main page: a full-screen photo, four signature dishes, a menu in five sections and contacts.": (
+        "Главная страница: фото на весь экран, четыре фирменных блюда, меню из пяти разделов и контакты.",
+        "La page d’accueil : une photo plein écran, quatre plats signature, un menu en cinq parties et les contacts.",
+        "La página principal: una foto a pantalla completa, cuatro platos estrella, un menú en cinco secciones y los contactos."),
+    ">Small details<": (
+        ">Мелкие детали<",
+        ">Les petits détails<",
+        ">Pequeños detalles<"),
+    "The site answers to every press and looks finished.": (
+        "Сайт отвечает на каждое нажатие и выглядит законченным.",
+        "Le site réagit à chaque appui et a l’air terminé.",
+        "El sitio responde a cada toque y parece terminado."),
+    "Buttons react to a finger, the lines in the menu are gone, the tab has its own cup icon.": (
+        "Кнопки откликаются на палец, линий в меню нет, у вкладки своя иконка с чашкой.",
+        "Les boutons réagissent au doigt, les lignes du menu ont disparu, l’onglet a son icône de tasse.",
+        "Los botones reaccionan al dedo, el menú ya no tiene líneas y la pestaña tiene su icono de taza."),
+    ">Protection from strangers<": (
+        ">Защита от незнакомцев<",
+        ">Protection contre les inconnus<",
+        ">Protección contra extraños<"),
+    "Nobody can slip their own code into the site.": (
+        "Никто не может подсунуть на сайт свой код.",
+        "Personne ne peut glisser son propre code dans le site.",
+        "Nadie puede colar su propio código en el sitio."),
+    "The page forbids all scripts, the checks look for keys and passwords, and wrong addresses open a “Page not found” page.": (
+        "Страница запрещает любые скрипты, проверки ищут ключи и пароли, а на неверный адрес открывается страница «не найдено».",
+        "La page interdit tous les scripts, les tests cherchent les clés et mots de passe, et une mauvaise adresse ouvre une page « introuvable ».",
+        "La página prohíbe todos los scripts, las comprobaciones buscan claves y contraseñas, y una dirección errónea abre una página de «no encontrada»."),
+    ">Privacy and access<": (
+        ">Правила и доступность<",
+        ">Règles et accessibilité<",
+        ">Reglas y accesibilidad<"),
+    "An honest page about the rules, and a site that works without a mouse.": (
+        "Честная страница о правилах и сайт, которым можно пользоваться без мыши.",
+        "Une page honnête sur les règles et un site utilisable sans souris.",
+        "Una página honesta sobre las reglas y un sitio que funciona sin ratón."),
+    "The Privacy &amp; Terms page, and a clear frame around every link when you move with Tab.": (
+        "Страница «Конфиденциальность и условия» и заметная рамка у каждой ссылки при переходе клавишей Tab.",
+        "La page « Confidentialité et conditions » et un cadre visible autour de chaque lien avec la touche Tab.",
+        "La página «Privacidad y condiciones» y un marco visible en cada enlace al moverse con Tab."),
+    ">Link preview<": (
+        ">Превью ссылки<",
+        ">Aperçu du lien<",
+        ">Vista previa del enlace<"),
+    "A link sent in a messenger looks good.": (
+        "Ссылка, отправленная в мессенджере, выглядит красиво.",
+        "Un lien envoyé dans une messagerie a belle allure.",
+        "Un enlace enviado por mensajería se ve bien."),
+    "A preview card with a photo and the words “Demo site”, buttons in one line, smooth shading on the first screen.": (
+        "Карточка с фото и словами «Demo site», кнопки в одну строку, плавное затемнение на первом экране.",
+        "Une carte avec une photo et les mots « Demo site », des boutons sur une ligne, un dégradé doux sur le premier écran.",
+        "Una tarjeta con foto y las palabras «Demo site», botones en una línea y un sombreado suave en la primera pantalla."),
+    ">Four languages<": (
+        ">Четыре языка<",
+        ">Quatre langues<",
+        ">Cuatro idiomas<"),
+    "A see-through switcher in the top right corner.": (
+        "Прозрачный переключатель в правом верхнем углу.",
+        "Un sélecteur transparent en haut à droite.",
+        "Un selector transparente en la esquina superior derecha."),
+    "A frosted-glass switcher and the whole main page in English, Russian, French and Spanish.": (
+        "Переключатель как матовое стекло и вся главная на английском, русском, французском и испанском.",
+        "Un sélecteur en verre dépoli et toute la page d’accueil en anglais, russe, français et espagnol.",
+        "Un selector de vidrio esmerilado y toda la página principal en inglés, ruso, francés y español."),
+    ">The story of the cafe<": (
+        ">История кафе<",
+        ">L’histoire du café<",
+        ">La historia del café<"),
+    "A clear project page on GitHub and no English pages for Russian, French or Spanish readers.": (
+        "Понятная страница проекта на GitHub, и чтобы русский, французский или испанский гость не попадал на английские страницы.",
+        "Une page de projet claire sur GitHub, et plus de pages en anglais pour les lecteurs russes, français ou espagnols.",
+        "Una página clara del proyecto en GitHub y ninguna página en inglés para lectores rusos, franceses o españoles."),
+    "The README, the “About us” section, and the rules and the 404 page in four languages.": (
+        "README, раздел «О нас», правила и страница 404 на четырёх языках.",
+        "Le README, la partie « Notre histoire », les règles et la page 404 en quatre langues.",
+        "El README, la sección «Sobre nosotros», las reglas y la página 404 en cuatro idiomas."),
+    "the drawn map of the street did not look good. It was removed.": (
+        "нарисованная карта улицы выглядела плохо. Её убрали.",
+        "le plan dessiné de la rue n’était pas beau. Il a été retiré.",
+        "el mapa dibujado de la calle no quedaba bien. Se quitó."),
+    ">Night and photos<": (
+        ">Ночь и фото<",
+        ">La nuit et les photos<",
+        ">Noche y fotos<"),
+    "The site is pleasant in the evening and opens fast.": (
+        "Сайт удобно смотреть вечером, и он быстро открывается.",
+        "Le site est agréable le soir et s’ouvre vite.",
+        "El sitio es agradable de noche y se abre rápido."),
+    "A dark theme, a gallery of six photos, lighter photos and a check of every link.": (
+        "Тёмная тема, галерея из шести фото, лёгкие фото и проверка всех ссылок.",
+        "Un thème sombre, une galerie de six photos, des photos plus légères et un test de chaque lien.",
+        "Un tema oscuro, una galería de seis fotos, fotos más ligeras y una comprobación de cada enlace."),
+    ">A menu to take away<": (
+        ">Меню с собой<",
+        ">Un menu à emporter<",
+        ">Un menú para llevar<"),
+    "Guests see what they can eat and can take the menu with them.": (
+        "Гость видит, что ему можно есть, и может взять меню с собой.",
+        "Les clients voient ce qu’ils peuvent manger et peuvent emporter le menu.",
+        "Los clientes ven qué pueden comer y pueden llevarse el menú."),
+    "V and GF marks, a menu page that prints on one sheet, a PDF and an icon for the iPhone.": (
+        "Пометки V и GF, страница меню для печати на одном листе, PDF и иконка для iPhone.",
+        "Les marques V et GF, une page de menu qui s’imprime sur une feuille, un PDF et une icône pour l’iPhone.",
+        "Marcas V y GF, una página de menú que se imprime en una hoja, un PDF y un icono para el iPhone."),
+    ">The last ideas<": (
+        ">Последние идеи<",
+        ">Les dernières idées<",
+        ">Las últimas ideas<"),
+    "The site has its own face, is quick, and shows how it was made.": (
+        "У сайта своё лицо, он быстрый и показывает, как он был сделан.",
+        "Le site a son propre visage, il est rapide et montre comment il a été fait.",
+        "El sitio tiene cara propia, es rápido y muestra cómo se hizo."),
+    "A heading font, a pie recipe, smooth page changes, high contrast and this page.": (
+        "Шрифт заголовков, рецепт пирога, плавная смена страниц, высокий контраст и эта страница.",
+        "Une police pour les titres, une recette de tarte, des transitions douces, un contraste élevé et cette page.",
+        "Una fuente para los títulos, una receta de tarta, cambios de página suaves, alto contraste y esta página."),
+    ">Before and after<": (
+        ">Было и стало<",
+        ">Avant et après<",
+        ">Antes y después<"),
+    ">The first screen<": (
+        ">Первый экран<",
+        ">Le premier écran<",
+        ">La primera pantalla<"),
+    ">The menu<": (
+        ">Меню<",
+        ">Le menu<",
+        ">El menú<"),
+    ">The 404 page<": (
+        ">Страница 404<",
+        ">La page 404<",
+        ">La página 404<"),
+    ">Before<": (
+        ">Было<",
+        ">Avant<",
+        ">Antes<"),
+    ">After<": (
+        ">Стало<",
+        ">Après<",
+        ">Después<"),
+    "First screen after task 1, with a plain system font": (
+        "Первый экран после задания 1, с обычным системным шрифтом",
+        "Premier écran après la tâche 1, avec une police système ordinaire",
+        "Primera pantalla tras la tarea 1, con una fuente normal del sistema"),
+    "First screen now, with a language switcher and its own font": (
+        "Первый экран сейчас, с переключателем языков и своим шрифтом",
+        "Premier écran aujourd’hui, avec un sélecteur de langue et sa propre police",
+        "Primera pantalla ahora, con selector de idioma y fuente propia"),
+    "Menu after task 1: a line under every dish": (
+        "Меню после задания 1: линия под каждым блюдом",
+        "Menu après la tâche 1 : une ligne sous chaque plat",
+        "Menú tras la tarea 1: una línea bajo cada plato"),
+    "Menu now: no lines, with V and GF marks": (
+        "Меню сейчас: без линий, с пометками V и GF",
+        "Menu aujourd’hui : sans lignes, avec les marques V et GF",
+        "Menú ahora: sin líneas, con marcas V y GF"),
+    "404 page after task 3: only in English": (
+        "Страница 404 после задания 3: только на английском",
+        "Page 404 après la tâche 3 : seulement en anglais",
+        "Página 404 tras la tarea 3: solo en inglés"),
+    "404 page now: with a language switcher": (
+        "Страница 404 сейчас: с переключателем языков",
+        "Page 404 aujourd’hui : avec un sélecteur de langue",
+        "Página 404 ahora: con selector de idioma"),
+    ">All tasks, records and code on GitHub (in Russian)<": (
+        ">Все задания, записи и код на GitHub (на русском)<",
+        ">Toutes les tâches, les notes et le code sur GitHub (en russe)<",
+        ">Todas las tareas, los registros y el código en GitHub (en ruso)<"),
+})
+
 LANG_NAV_EN = """  <nav class="lang" aria-label="Language">
     <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
     <a href="ru/" hreflang="ru" lang="ru">RU</a>
@@ -392,7 +730,9 @@ def build(src, i, code, name, table, nav_en, page):
         (f'<meta property="og:url" content="{url_en}">', f'<meta property="og:url" content="{SITE}{code}/{page}">'),
         ('href="images/', 'href="../images/'),
     ]
-    if name == "index.html":
+    # Шрифт заголовков лежит в fonts/ рядом с английскими страницами
+    fixed += [('href="fonts/', 'href="../fonts/'), ('url("fonts/', 'url("../fonts/')]
+    if name in ("index.html", "recipe.html", "how.html"):
         fixed += [('src="images/', 'src="../images/'), ('srcset="images/', 'srcset="../images/')]
     for en, tr in fixed:
         if en not in out:
@@ -411,7 +751,9 @@ def main():
     menu = (ROOT / "menu.html").read_text(encoding="utf-8")
     tm = {**{en: tr for en, tr in T.items() if en in menu}, **TM_SVOI}
     pages = [("index.html", T, LANG_NAV_EN, ""), ("legal.html", TL, LANG_NAV_LEGAL_EN, "legal.html"),
-             ("menu.html", tm, LANG_NAV_MENU_EN, "menu.html")]
+             ("menu.html", tm, LANG_NAV_MENU_EN, "menu.html"),
+             ("recipe.html", TR, LANG_NAV_LEGAL_EN.replace("legal.html", "recipe.html"), "recipe.html"),
+             ("how.html", TH, LANG_NAV_LEGAL_EN.replace("legal.html", "how.html"), "how.html")]
     for name, table, nav_en, page in pages:
         src = (ROOT / name).read_text(encoding="utf-8")
         for i, code in enumerate(["ru", "fr", "es"]):

@@ -286,13 +286,15 @@ try {
     const run = (dir) => spawnSync('node', [ssylki, ...(dir ? [dir] : [])], { cwd: root, encoding: 'utf8' }).status;
     if (run() !== 0) bad2.push('ssylki.mjs находит битые ссылки - запусти node ssylki.mjs');
     // Самопроверка: в копии сайта ломаем одну ссылку, потом одну картинку - должно краснеть
-    const names = PAGES.map(nameOf);
+    // в копию кладём и страницы задания 10 (рецепт, «Как сделан этот сайт») со шрифтами: на них ведут ссылки
+    const names = [...PAGES.map(nameOf), ...LANGS.flatMap((c) => ['recipe.html', 'how.html'].map((n) => (c === 'en' ? n : c + '/' + n)))];
     for (const [where, from, to] of [['index.html', 'href="legal.html"', 'href="legl.html"'], ['fr/index.html', 'src="../images/room.jpg"', 'src="../images/rom.jpg"'], ['404.html', '<a href="#ru"', '<a href="#rus"']]) {
       const tmp = mkdtempSync(join(tmpdir(), 'ssylki-'));
       try {
         for (const n of names) { mkdirSync(dirname(join(tmp, n)), { recursive: true }); copyFileSync(resolve(root, n), join(tmp, n)); }
         for (const n of names.filter((n) => n.endsWith('menu.html')).map((n) => n.replace('.html', '.pdf'))) copyFileSync(resolve(root, n), join(tmp, n));
         symlinkSync(resolve(root, 'images'), join(tmp, 'images'));
+        symlinkSync(resolve(root, 'fonts'), join(tmp, 'fonts'));
         if (run(tmp) !== 0) { bad2.push('самопроверка: ssylki.mjs красный и на целой копии'); continue; }
         const t = join(tmp, where), html = readFileSync(t, 'utf8');
         if (!html.includes(from)) { bad2.push(`самопроверка: в ${where} нет ${from}`); continue; }

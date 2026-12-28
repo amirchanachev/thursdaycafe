@@ -27,7 +27,39 @@
   <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/menu.html">
   <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/menu.html">
   <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/menu.html">
+  <link rel="preload" href="fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* Шрифт заголовков: Playfair Display, лежит в папке fonts/ (лицензия OFL).
+       Русские буквы в отдельном файле: он грузится, только если они есть на странице */
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("fonts/playfair-latin.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+      unicode-range: U+0-3FF, U+1E00-20CF, U+2100-2115, U+2117-2BFF;
+    }
+
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("fonts/playfair-cyrillic.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+      unicode-range: U+400-4FF, U+2116;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* Страницы мягко сменяют друг друга. Если анимации в устройстве убраны
+       или браузер так не умеет, страница открывается сразу */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
     /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
        включён тёмный режим, те же имена получают тёмные цвета (ниже) */
     :root {
@@ -57,6 +89,28 @@
         --accent: #F0A07A;
         --glass: rgba(20, 28, 24, 0.55);
         --glass-edge: rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    /* Высокий контраст: включается сама, если он выбран в настройках устройства.
+       Весь текст не бледнее 7 : 1, переключатель языков непрозрачный */
+    @media screen and (prefers-contrast: more) {
+      :root {
+        --muted: #2F3D35;
+        --line: #CFC4B0;
+        --accent: #7A2A14;
+        --glass: #F6F1E7;
+        --glass-edge: #1F3329;
+      }
+    }
+
+    @media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root {
+        --muted: #DCE3DE;
+        --line: #34443B;
+        --accent: #FFC2A3;
+        --glass: #141C18;
+        --glass-edge: #ECE5D6;
       }
     }
 

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Защита: браузеру запрещено запускать скрипты и грузить что-либо с чужих сайтов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment ce site a été fait — Thursday (site de démonstration)</title>
+  <meta name="theme-color" content="#1F3329">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <!-- Иконка для главного экрана iPhone: SVG он там не берёт -->
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta name="description" content="Dix tâches, trois conditions « oui ou non » pour chacune : comment le site Thursday a été fait, avec des images avant et après.">
+  <!-- Превью для мессенджеров и соцсетей: адреса полные, иначе их не прочтут -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thursday (site de démonstration)">
+  <meta property="og:title" content="Comment ce site a été fait — Thursday (site de démonstration)">
+  <meta property="og:description" content="Dix tâches, trois conditions « oui ou non » pour chacune : comment le site Thursday a été fait, avec des images avant et après.">
+  <meta property="og:url" content="https://amirchanachev.github.io/thursdaycafe/fr/how.html">
+  <meta property="og:image" content="https://amirchanachev.github.io/thursdaycafe/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thursday, site de démonstration d’un café : plats sur une table en bois">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Эта же страница на других языках -->
+  <link rel="alternate" hreflang="en" href="https://amirchanachev.github.io/thursdaycafe/how.html">
+  <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/how.html">
+  <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/how.html">
+  <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/how.html">
+  <link rel="preload" href="../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Шрифт заголовков: Playfair Display, лежит в папке fonts/ (лицензия OFL).
+       Русские буквы в отдельном файле: он грузится, только если они есть на странице */
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("../fonts/playfair-latin.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+      unicode-range: U+0-3FF, U+1E00-20CF, U+2100-2115, U+2117-2BFF;
+    }
+
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("../fonts/playfair-cyrillic.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+      unicode-range: U+400-4FF, U+2116;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* Страницы мягко сменяют друг друга. Если анимации в устройстве убраны
+       или браузер так не умеет, страница открывается сразу */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
+       включён тёмный режим, те же имена получают тёмные цвета (ниже) */
+    :root {
+      color-scheme: light dark;
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+      --line: #DDD3C2;
+      --bg: var(--cream);      /* фон страницы */
+      --text: var(--green);    /* основной текст */
+      --card: #fff;            /* карточки блюд */
+      --accent: #A8442A;       /* рамка при Tab и нажатая ссылка */
+      --glass: rgba(246, 241, 231, 0.55);   /* стекло переключателя языков */
+      --glass-edge: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Тёмная тема: включается сама, если на устройстве выбран тёмный режим.
+       Полоса сверху, подвал и первый экран тёмные и днём, их не трогаем */
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --muted: #AEB9B2;
+        --line: #34443B;
+        --bg: #141C18;
+        --text: #ECE5D6;
+        --card: #1E2A24;
+        --accent: #F0A07A;
+        --glass: rgba(20, 28, 24, 0.55);
+        --glass-edge: rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    /* Высокий контраст: включается сама, если он выбран в настройках устройства.
+       Весь текст не бледнее 7 : 1, переключатель языков непрозрачный */
+    @media screen and (prefers-contrast: more) {
+      :root {
+        --muted: #2F3D35;
+        --line: #CFC4B0;
+        --accent: #7A2A14;
+        --glass: #F6F1E7;
+        --glass-edge: #1F3329;
+      }
+    }
+
+    @media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root {
+        --muted: #DCE3DE;
+        --line: #34443B;
+        --accent: #FFC2A3;
+        --glass: #141C18;
+        --glass-edge: #ECE5D6;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Предупреждение: сайт вымышленный — как на главной */
+    .demo {
+      margin: 0;
+      /* текст начинается там же, где текст страницы */
+      padding: 0.5rem max(1rem, calc((100% - 44rem) / 2 + 1rem));
+      font-size: 1rem;
+      text-align: left;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    a {
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:active {
+      color: var(--accent);
+    }
+
+    /* Переход клавишей Tab: у ссылки видна рамка */
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Переключатель языков: матовое стекло, как на главной.
+       Здесь он занимает своё место, чтобы не закрыть ссылку «назад» */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem 0 auto;
+      padding: 4px;
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .lang a[aria-current="page"] {
+      color: var(--bg);
+      background: var(--text);
+    }
+
+    .lang a:active {
+      color: var(--text);
+      background: var(--line);
+    }
+
+    .back {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 1rem 0 0.75rem;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      overflow-wrap: break-word;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+
+    /* Путь по заданиям: номер в кружке слева */
+    .path {
+      counter-reset: task;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .path li {
+      position: relative;
+      counter-increment: task;
+      padding: 0 0 1.5rem 3.5rem;
+    }
+
+    .path li::before {
+      content: counter(task);
+      position: absolute;
+      top: -0.25rem;
+      left: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      line-height: 2.5rem;
+      text-align: center;
+      color: var(--bg);
+      background: var(--text);
+    }
+
+    .path p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* То, что архитектор вернул */
+    .back-sent {
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .pair figure {
+      margin: 0;
+    }
+
+    .pair img {
+      border: 1px solid var(--line);
+    }
+
+    .pair figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <p class="demo">Site de démonstration pour un portfolio. Thursday est un café fictif : l’adresse et le numéro de téléphone sont inventés.</p>
+
+  <nav class="lang" aria-label="Langue">
+    <a href="../how.html" hreflang="en" lang="en">EN</a>
+    <a href="../ru/how.html" hreflang="ru" lang="ru">RU</a>
+    <a href="how.html" hreflang="fr" lang="fr" aria-current="page">FR</a>
+    <a href="../es/how.html" hreflang="es" lang="es">ES</a>
+  </nav>
+
+  <main>
+    <a class="back" href="./">← Retour à Thursday</a>
+
+    <h1>Comment ce site a été fait</h1>
+    <p>L’architecte décidait quoi construire et acceptait ou renvoyait le résultat. Une IA écrivait le code. Le travail a pris dix tâches.</p>
+    <!-- Сюда встанут слова архитектора: зачем он делал сайт и чему научился -->
+
+    <h2>Comment marche une tâche</h2>
+    <p>D’abord un but en une phrase. Puis exactement trois conditions, auxquelles on répond seulement par oui ou par non. Le code vient après le mot « on y va », et chaque condition reçoit un test automatique.</p>
+
+    <h2>Dix tâches</h2>
+    <ol class="path">
+      <li id="task-1">
+        <h3>La première page</h3>
+        <p><b>Demande :</b> <span>Un visiteur ouvre le site sur son téléphone et voit tout de suite les plats, le lieu et le menu.</span></p>
+        <p><b>Résultat :</b> <span>La page d’accueil : une photo plein écran, quatre plats signature, un menu en cinq parties et les contacts.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-2">
+        <h3>Les petits détails</h3>
+        <p><b>Demande :</b> <span>Le site réagit à chaque appui et a l’air terminé.</span></p>
+        <p><b>Résultat :</b> <span>Les boutons réagissent au doigt, les lignes du menu ont disparu, l’onglet a son icône de tasse.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-3">
+        <h3>Protection contre les inconnus</h3>
+        <p><b>Demande :</b> <span>Personne ne peut glisser son propre code dans le site.</span></p>
+        <p><b>Résultat :</b> <span>La page interdit tous les scripts, les tests cherchent les clés et mots de passe, et une mauvaise adresse ouvre une page « introuvable ».</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-4">
+        <h3>Règles et accessibilité</h3>
+        <p><b>Demande :</b> <span>Une page honnête sur les règles et un site utilisable sans souris.</span></p>
+        <p><b>Résultat :</b> <span>La page « Confidentialité et conditions » et un cadre visible autour de chaque lien avec la touche Tab.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-5">
+        <h3>Aperçu du lien</h3>
+        <p><b>Demande :</b> <span>Un lien envoyé dans une messagerie a belle allure.</span></p>
+        <p><b>Résultat :</b> <span>Une carte avec une photo et les mots « Demo site », des boutons sur une ligne, un dégradé doux sur le premier écran.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-6">
+        <h3>Quatre langues</h3>
+        <p><b>Demande :</b> <span>Un sélecteur transparent en haut à droite.</span></p>
+        <p><b>Résultat :</b> <span>Un sélecteur en verre dépoli et toute la page d’accueil en anglais, russe, français et espagnol.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-7">
+        <h3>L’histoire du café</h3>
+        <p><b>Demande :</b> <span>Une page de projet claire sur GitHub, et plus de pages en anglais pour les lecteurs russes, français ou espagnols.</span></p>
+        <p><b>Résultat :</b> <span>Le README, la partie « Notre histoire », les règles et la page 404 en quatre langues.</span></p>
+        <p class="back-sent"><b>Renvoyé une fois :</b> <span>la page 404 n’avait pas de sélecteur de langue dans le coin, comme la page d’accueil. Elle a été refaite, puis acceptée.</span></p>
+      </li>
+      <li id="task-8">
+        <h3>La nuit et les photos</h3>
+        <p><b>Demande :</b> <span>Le site est agréable le soir et s’ouvre vite.</span></p>
+        <p><b>Résultat :</b> <span>Un thème sombre, une galerie de six photos, des photos plus légères et un test de chaque lien.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-9">
+        <h3>Un menu à emporter</h3>
+        <p><b>Demande :</b> <span>Les clients voient ce qu’ils peuvent manger et peuvent emporter le menu.</span></p>
+        <p><b>Résultat :</b> <span>Les marques V et GF, une page de menu qui s’imprime sur une feuille, un PDF et une icône pour l’iPhone.</span></p>
+        <p class="muted">Accepté</p>
+      </li>
+      <li id="task-10">
+        <h3>Les dernières idées</h3>
+        <p><b>Demande :</b> <span>Le site a son propre visage, il est rapide et montre comment il a été fait.</span></p>
+        <p><b>Résultat :</b> <span>Une police pour les titres, une recette de tarte, des transitions douces, un contraste élevé et cette page.</span></p>
+        <p class="back-sent"><b>Renvoyé une fois :</b> <span>le plan dessiné de la rue n’était pas beau. Il a été retiré.</span></p>
+      </li>
+    </ol>
+
+    <h2>Avant et après</h2>
+    <h3>Le premier écran</h3>
+    <div class="pair">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../images/how-first-before.webp">
+          <img src="../images/how-first-before.jpg" alt="Premier écran après la tâche 1, avec une police système ordinaire" width="585" height="1050" loading="lazy">
+        </picture>
+        <figcaption>Avant</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../images/how-first-after.webp">
+          <img src="../images/how-first-after.jpg" alt="Premier écran aujourd’hui, avec un sélecteur de langue et sa propre police" width="585" height="1050" loading="lazy">
+        </picture>
+        <figcaption>Après</figcaption>
+      </figure>
+    </div>
+    <h3>Le menu</h3>
+    <div class="pair">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../images/how-menu-before.webp">
+          <img src="../images/how-menu-before.jpg" alt="Menu après la tâche 1 : une ligne sous chaque plat" width="585" height="1050" loading="lazy">
+        </picture>
+        <figcaption>Avant</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../images/how-menu-after.webp">
+          <img src="../images/how-menu-after.jpg" alt="Menu aujourd’hui : sans lignes, avec les marques V et GF" width="585" height="1050" loading="lazy">
+        </picture>
+        <figcaption>Après</figcaption>
+      </figure>
+    </div>
+    <h3>La page 404</h3>
+    <div class="pair">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../images/how-404-before.webp">
+          <img src="../images/how-404-before.jpg" alt="Page 404 après la tâche 3 : seulement en anglais" width="585" height="1050" loading="lazy">
+        </picture>
+        <figcaption>Avant</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="../images/how-404-after.webp">
+          <img src="../images/how-404-after.jpg" alt="Page 404 aujourd’hui : avec un sélecteur de langue" width="585" height="1050" loading="lazy">
+        </picture>
+        <figcaption>Après</figcaption>
+      </figure>
+    </div>
+
+    <p><a href="https://github.com/amirchanachev/thursdaycafe">Toutes les tâches, les notes et le code sur GitHub (en russe)</a></p>
+  </main>
+</body>
+</html>

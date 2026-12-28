@@ -1,6 +1,6 @@
 # Thursday — a cafe website
 
-![4 languages](docs/badge-languages.svg) ![No JavaScript](docs/badge-no-javascript.svg) ![Checks: 13/13](docs/badge-checks.svg)
+![4 languages](docs/badge-languages.svg) ![No JavaScript](docs/badge-no-javascript.svg) ![Checks: 14/14](docs/badge-checks.svg)
 
 A one-page website for Thursday, a neighbourhood cafe in Portland, built as a portfolio project.
 
@@ -19,6 +19,10 @@ A one-page website for Thursday, a neighbourhood cafe in Portland, built as a po
 - **A photo gallery.** Six photos of a day at the cafe: a strip you swipe sideways on a phone, a single row on a computer.
 - **A menu to take away.** Dishes are marked V (vegetarian) and GF (gluten-free), and the menu has its own page in all four languages that prints on a single sheet or downloads as a PDF.
 - **Quiet motion.** Sections fade in as you scroll, in CSS only. If the device asks for reduced motion, or the browser does not support it, everything is visible right away.
+- **Its own face.** Headings are set in Playfair Display, stored in the repository, with Russian letters. Pages fade into each other, in CSS only.
+- **High contrast.** If the device asks for more contrast, all text is at least 7 : 1, by day and by night.
+- **A recipe.** An apple pie recipe that prints on a single sheet.
+- **Its own story.** The page ["How this site was made"](https://amirchanachev.github.io/thursdaycafe/how.html) shows all ten tasks with before and after pictures.
 - **Made for phones first.** Large readable text (16 px and up), buttons at least 44 px tall, nothing scrolls sideways, and the full menu is a quick list with section shortcuts that stay on screen.
 - **Secure by default.** A Content-Security-Policy forbids any script and anything loaded from other websites. No forms, no cookies, no analytics, no keys in the repository.
 - **Accessible.** Every image has a description, text contrast is at least 4.5 : 1, and every link shows a clear focus ring when you move with the Tab key.
@@ -36,6 +40,9 @@ Plain HTML and CSS, no frameworks and no JavaScript on the pages. The site is ho
 | [`ru/`](ru/), [`fr/`](fr/), [`es/`](es/) | The same pages in Russian, French and Spanish |
 | [`legal.html`](legal.html) | Privacy & Terms |
 | [`menu.html`](menu.html), [`menu.pdf`](menu.pdf) | The menu for printing, and the same as a PDF |
+| [`recipe.html`](recipe.html) | The apple pie recipe |
+| [`how.html`](how.html) | How this site was made: ten tasks, before and after |
+| [`fonts/`](fonts/) | Playfair Display for headings, with its license |
 | [`404.html`](404.html) | The "page not found" page |
 | [`perevod.py`](perevod.py) | Builds the translated pages from the English ones |
 | [`pechat.mjs`](pechat.mjs) | Prints the menu pages to PDF |
@@ -43,6 +50,7 @@ Plain HTML and CSS, no frameworks and no JavaScript on the pages. The site is ho
 | [`webp.mjs`](webp.mjs) | Makes a WebP copy of every photo |
 | [`ssylki.mjs`](ssylki.mjs) | Checks that no link or image on any page leads nowhere |
 | [`check.sh`](check.sh) | Runs every check before release |
+| [`check.yml`](.github/workflows/check.yml) | Runs `check.sh` on GitHub after every push |
 | [`deploy.sh`](deploy.sh) | Publishes the site, but only if every check passes |
 
 ## Checks and release
@@ -83,6 +91,8 @@ The architect sent a picture of a row of language buttons and asked for a see-th
 [`zadanie-6.mjs`](zadanie-6.mjs) checks all three on every language, and the result is recorded in [`zapis-6.md`](zapis-6.md).
 
 ## Credits
+
+Headings use [Playfair Display](https://github.com/clauseggers/Playfair-Display) by the Playfair Display Project Authors, under the [SIL Open Font License](fonts/OFL.txt).
 
 Photos from [Unsplash](https://unsplash.com/), used under the [Unsplash License](https://unsplash.com/license): Stefan Vladimirov, Amin Zabardast, Cala, Eaters Collective, Mila, Dmitrii Filatov, Phước Sang, Nathan Dumlao, Kavita Joshi Rai, Devin Avery, Calum Lewis, Clifford, Stephanie McCabe.
 

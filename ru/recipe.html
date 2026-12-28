@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <!-- Защита: браузеру запрещено запускать скрипты и грузить что-либо с чужих сайтов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рецепт яблочного пирога — Thursday (демо-сайт)</title>
+  <meta name="theme-color" content="#1F3329">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <!-- Иконка для главного экрана iPhone: SVG он там не берёт -->
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta name="description" content="Обычный яблочный пирог на 8 кусков: продукты, пять шагов и версия для печати на одном листе.">
+  <!-- Превью для мессенджеров и соцсетей: адреса полные, иначе их не прочтут -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thursday (демо-сайт)">
+  <meta property="og:title" content="Рецепт яблочного пирога — Thursday (демо-сайт)">
+  <meta property="og:description" content="Обычный яблочный пирог на 8 кусков: продукты, пять шагов и версия для печати на одном листе.">
+  <meta property="og:url" content="https://amirchanachev.github.io/thursdaycafe/ru/recipe.html">
+  <meta property="og:image" content="https://amirchanachev.github.io/thursdaycafe/images/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Thursday, демо-сайт кафе: еда на деревянном столе">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Эта же страница на других языках -->
+  <link rel="alternate" hreflang="en" href="https://amirchanachev.github.io/thursdaycafe/recipe.html">
+  <link rel="alternate" hreflang="ru" href="https://amirchanachev.github.io/thursdaycafe/ru/recipe.html">
+  <link rel="alternate" hreflang="fr" href="https://amirchanachev.github.io/thursdaycafe/fr/recipe.html">
+  <link rel="alternate" hreflang="es" href="https://amirchanachev.github.io/thursdaycafe/es/recipe.html">
+  <link rel="preload" href="../fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Шрифт заголовков: Playfair Display, лежит в папке fonts/ (лицензия OFL).
+       Русские буквы в отдельном файле: он грузится, только если они есть на странице */
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("../fonts/playfair-latin.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+      unicode-range: U+0-3FF, U+1E00-20CF, U+2100-2115, U+2117-2BFF;
+    }
+
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("../fonts/playfair-cyrillic.woff2") format("woff2");
+      font-weight: 700 800;
+      font-display: swap;
+      unicode-range: U+400-4FF, U+2116;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* Страницы мягко сменяют друг друга. Если анимации в устройстве убраны
+       или браузер так не умеет, страница открывается сразу */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    /* Все цвета сайта в одном месте. Днём светлая тема; если на устройстве
+       включён тёмный режим, те же имена получают тёмные цвета (ниже) */
+    :root {
+      color-scheme: light dark;
+      --cream: #F6F1E7;
+      --green: #1F3329;
+      --muted: #4A5A51;
+      --line: #DDD3C2;
+      --bg: var(--cream);      /* фон страницы */
+      --text: var(--green);    /* основной текст */
+      --card: #fff;            /* карточки блюд */
+      --accent: #A8442A;       /* рамка при Tab и нажатая ссылка */
+      --glass: rgba(246, 241, 231, 0.55);   /* стекло переключателя языков */
+      --glass-edge: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Тёмная тема: включается сама, если на устройстве выбран тёмный режим.
+       Полоса сверху, подвал и первый экран тёмные и днём, их не трогаем */
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --muted: #AEB9B2;
+        --line: #34443B;
+        --bg: #141C18;
+        --text: #ECE5D6;
+        --card: #1E2A24;
+        --accent: #F0A07A;
+        --glass: rgba(20, 28, 24, 0.55);
+        --glass-edge: rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    /* Высокий контраст: включается сама, если он выбран в настройках устройства.
+       Весь текст не бледнее 7 : 1, переключатель языков непрозрачный */
+    @media screen and (prefers-contrast: more) {
+      :root {
+        --muted: #2F3D35;
+        --line: #CFC4B0;
+        --accent: #7A2A14;
+        --glass: #F6F1E7;
+        --glass-edge: #1F3329;
+      }
+    }
+
+    @media screen and (prefers-contrast: more) and (prefers-color-scheme: dark) {
+      :root {
+        --muted: #DCE3DE;
+        --line: #34443B;
+        --accent: #FFC2A3;
+        --glass: #141C18;
+        --glass-edge: #ECE5D6;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Предупреждение: сайт вымышленный — как на главной */
+    .demo {
+      margin: 0;
+      /* текст начинается там же, где текст страницы */
+      padding: 0.5rem max(1rem, calc((100% - 44rem) / 2 + 1rem));
+      font-size: 1rem;
+      text-align: left;
+      color: var(--cream);
+      background: var(--green);
+    }
+
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    a {
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:active {
+      color: var(--accent);
+    }
+
+    /* Переход клавишей Tab: у ссылки видна рамка */
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Переключатель языков: матовое стекло, как на главной.
+       Здесь он занимает своё место, чтобы не закрыть ссылку «назад» */
+    .lang {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 10;
+      display: flex;
+      gap: 2px;
+      width: fit-content;
+      margin: 0.75rem 0.75rem 0 auto;
+      padding: 4px;
+      border: 1px solid var(--glass-edge);
+      border-radius: 999px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      box-shadow: 0 4px 16px rgba(31, 51, 41, 0.18);
+    }
+
+    .lang a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 40px;
+      padding: 0 0.625rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .lang a[aria-current="page"] {
+      color: var(--bg);
+      background: var(--text);
+    }
+
+    .lang a:active {
+      color: var(--text);
+      background: var(--line);
+    }
+
+    .back {
+      display: inline-flex;
+      white-space: nowrap;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 1rem 0 0.75rem;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      overflow-wrap: break-word;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 2.25rem 0 0.75rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    ul,
+    ol {
+      margin: 0 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .photo {
+      margin: 1.5rem 0;
+    }
+
+    .photo img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    /* Продукты: на широком экране и на бумаге в две колонки */
+    @media (min-width: 640px), print {
+      .parts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 2rem;
+      }
+    }
+
+    /* Бумага: один лист Letter, на A4 тоже помещается */
+    @page {
+      size: letter;
+      margin: 16mm 18mm;
+    }
+
+    @media print {
+      :root {
+        --bg: #fff;
+        --muted: #3C4A42;
+      }
+
+      body {
+        font-size: 12pt;
+        line-height: 1.4;
+      }
+
+      .demo,
+      .lang,
+      .back,
+      .photo {
+        display: none;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 28pt;
+      }
+
+      h2 {
+        margin: 14pt 0 6pt;
+        font-size: 17pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <p class="demo">Демо-сайт для портфолио. Thursday — вымышленное кафе: адрес и номер телефона придуманы.</p>
+
+  <nav class="lang" aria-label="Язык">
+    <a href="../recipe.html" hreflang="en" lang="en">EN</a>
+    <a href="recipe.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
+    <a href="../fr/recipe.html" hreflang="fr" lang="fr">FR</a>
+    <a href="../es/recipe.html" hreflang="es" lang="es">ES</a>
+  </nav>
+
+  <main>
+    <a class="back" href="./">← Назад к Thursday</a>
+
+    <h1>Яблочный пирог дома</h1>
+    <p>Наш фирменный десерт, на 8 кусков. Чтобы напечатать рецепт на одном листе, нажмите Ctrl+P.</p>
+
+    <picture class="photo">
+      <source type="image/webp" srcset="../images/pie.webp">
+      <img src="../images/pie.jpg" alt="Кусок яблочного пирога рядом с яблоком" width="800" height="600">
+    </picture>
+
+    <h2>Продукты</h2>
+    <div class="parts">
+      <div>
+        <h3>Тесто</h3>
+        <ul>
+          <li>320 г муки</li>
+          <li>225 г холодного масла</li>
+          <li>⅓ ст. л. соли</li>
+          <li>6–8 ст. л. ледяной воды</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Начинка и верх</h3>
+        <ul>
+          <li>1,2 кг яблок</li>
+          <li>100 г сахара</li>
+          <li>25 г муки</li>
+          <li>2 ч. л. корицы</li>
+          <li>1 ст. л. лимонного сока</li>
+          <li>1 яйцо, чтобы смазать верх</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Шаги</h2>
+    <ol>
+      <li>Перетрите масло с мукой и солью, добавьте ледяную воду и соберите тесто в ком. Уберите в холодильник на 1 час.</li>
+      <li>Нарежьте яблоки ломтиками и смешайте с сахаром, мукой, корицей и лимонным соком.</li>
+      <li>Раскатайте половину теста и выложите в форму. Положите яблоки, накройте второй половиной, сделайте несколько надрезов и смажьте взбитым яйцом.</li>
+      <li>Пеките 20 минут при 220 °C, потом 40–45 минут при 190 °C.</li>
+      <li>Остудите пирог 3 часа, чтобы начинка загустела.</li>
+    </ol>
+
+    <p class="muted">Честно: это обычный способ печь яблочный пирог, но по этой странице его ещё никто не пёк. Thursday — вымышленное кафе.</p>
+  </main>
+</body>
+</html>
