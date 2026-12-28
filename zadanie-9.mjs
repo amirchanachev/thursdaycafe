@@ -7,7 +7,7 @@
 //    без фото, две колонки, один лист, кнопка скачивает PDF; блюда, цены и
 //    пометки на странице и внутри PDF те же, что на главной;
 // 2) на 1280 px названия фирменных блюд в одну строку, полоса-предупреждение
-//    слева, над заголовками разделов одинаковые отступы; разделы появляются при
+//    по центру (решение архитектора 28.12.2026, раньше слева), над заголовками разделов одинаковые отступы; разделы появляются при
 //    прокрутке, а без анимаций, при печати и в старом браузере видны сразу;
 // 3) у всех 13 страниц иконка iPhone 180 x 180 с той же чашкой; в начале README
 //    три значка, и число проверок в них настоящее.
@@ -199,14 +199,14 @@ try {
           gaps: secs.map((s, i) => Math.round(s.querySelector('h2').getBoundingClientRect().top - (i ? low(secs[i - 1]) : document.querySelector('.hero').getBoundingClientRect().bottom))),
           hidden: secs.filter((s) => getComputedStyle(s).opacity !== '1').length,
           align: getComputedStyle(demo).textAlign,
-          shift: Math.round(q.getBoundingClientRect().left - document.querySelector('#signature').getBoundingClientRect().left),
+          shift: Math.round((q.getBoundingClientRect().left + q.getBoundingClientRect().right) / 2 - (demo.getBoundingClientRect().left + demo.getBoundingClientRect().right) / 2),
         };
       });
       if (r.names.length !== 4) bad.push(`${nm}: фирменных блюд ${r.names.length}`);
       for (const [n, k] of r.names) if (k !== 1) bad.push(`${nm}: «${n}» в ${k} строки`);
       if (Math.max(...r.gaps) - Math.min(...r.gaps) > 1) bad.push(`${nm}: отступы над заголовками разные (${r.gaps.join(', ')} px)`);
       if (r.hidden) bad.push(`${nm}: анимации убраны, а разделы всё равно скрыты`);
-      if (!/^(left|start)$/.test(r.align) || Math.abs(r.shift) > 1) bad.push(`${nm}: полоса-предупреждение не по левому краю`);
+      if (r.align !== 'center' || Math.abs(r.shift) > 1) bad.push(`${nm}: полоса-предупреждение не по центру`);
     });
     // С анимациями: раздел внизу скрыт, при прокрутке проявляется постепенно
     await withPage(f, { reducedMotion: 'no-preference' }, async (page) => {
@@ -246,10 +246,10 @@ try {
     });
     return bad;
   }));
-  // На остальных страницах полоса тоже слева
+  // На остальных страницах полоса тоже по центру
   const bands = await Promise.all(PAGES.filter((f) => !f.endsWith('index.html') && existsSync(f)).map((f) => withPage(f, {}, (page) =>
-    page.evaluate(() => [...document.querySelectorAll('.demo')].every((d) => /^(left|start)$/.test(getComputedStyle(d).textAlign)))
-      .then((ok) => (ok ? [] : [`${nameOf(f)}: полоса-предупреждение не по левому краю`])))));
+    page.evaluate(() => [...document.querySelectorAll('.demo')].every((d) => getComputedStyle(d).textAlign === 'center'))
+      .then((ok) => (ok ? [] : [`${nameOf(f)}: полоса-предупреждение не по центру`])))));
   say(2, [...p2, ...bands].flat());
 
   // ---------- Предикат 3 ----------
